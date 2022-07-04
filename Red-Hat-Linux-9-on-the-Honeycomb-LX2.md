@@ -1,4 +1,7 @@
-Kernel configuration options required for the board (interactive mode / make menuconfig) -
+
+The following kernel options were required to be enabled on a default RHEL 9 kernel for full hardware support. Tested with 5.14.0-70.17.1. Note that other options are necessary but in the case of RHEL they were enabled by default.
+
+Here is both the 'make menuconfig' path to the options as well as what actually is turned on in the config file.
 
 - Platform Selection -> ARMv8 based Freescale Layerscape SoC family -> enable
   - Enables ARCH_LAYERSCAPE
