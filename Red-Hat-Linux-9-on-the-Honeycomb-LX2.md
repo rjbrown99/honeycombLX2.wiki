@@ -1,5 +1,5 @@
 
-The following kernel options were required to be enabled on a default RHEL 9 kernel for full hardware support. Tested with 5.14.0-70.17.1. Note that other options are necessary but in the case of RHEL they were enabled by default.
+The following kernel options were required to be enabled on a default RHEL 9 kernel for full hardware support. Tested with 5.14.0-70.17.1. Note that other options are necessary (CONFIG_PHYLINK and CONFIG_PHYLIB for two examples) but in the case of RHEL they were enabled by default.
 
 Here is both the 'make menuconfig' path to the options as well as what actually is turned on in the config file.
 
@@ -19,3 +19,4 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
   - Enables SFP
 - Cryptographic API -> Hardware crypto devices -> QorIQ DPAA2 CAAM (DPSECI) driver -> enable
   - Enables CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM
+
