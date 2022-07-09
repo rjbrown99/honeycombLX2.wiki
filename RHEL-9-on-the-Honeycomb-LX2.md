@@ -17,6 +17,8 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
   - Enables CONFIG_FSL_DPAA2_ETH
 - Device Drivers -> Network device support -> PHY Device support and infrastructure -> SFP cage support -> enable
   - Enables SFP
+- Device Drivers -> EDAC (Error Detection And Correction) reporting -> Freescale Layerscape DDR -> enable
+  - Enables CONFIG_EDAC_LAYERSCAPE
 - Cryptographic API -> Hardware crypto devices -> QorIQ DPAA2 CAAM (DPSECI) driver -> enable
   - Enables CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM
 
