@@ -11,7 +11,7 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
   - Enables CONFIG_FSL_MC_UAPI_SUPPORT
 - Device Drivers -> IOMMU Hardware Support -> Default to disabling bypass on ARM SMMU v1 and v2 -> enable
   - Enables CONFIG_ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT
-- Device Drivers -> SOC (System On Chip) Specific Drivers -> NXP/Freescale QorIQ SoC drivers -> QorIQ DPAA DPIO driver -> enable
+- Device Drivers -> SOC (System On Chip) Specific Drivers -> NXP/Freescale QorIQ SoC drivers -> QorIQ DPAA2 DPIO driver -> enable
   - Enables CONFIG_FSL_MC_DPIO
 - Device Drivers -> Network device support -> Ethernet driver support -> Freescale DPAA2 Ethernet -> enable
   - Enables CONFIG_FSL_DPAA2_ETH
