@@ -22,3 +22,4 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
 - Cryptographic API -> Hardware crypto devices -> QorIQ DPAA2 CAAM (DPSECI) driver -> enable
   - Enables CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM
 
+Not entirely sure yet about the EDAC option, that did not appear to enable EDAC support on the board.
