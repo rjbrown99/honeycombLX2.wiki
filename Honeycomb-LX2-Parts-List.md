@@ -7,6 +7,10 @@ Here are the parts I used to assemble my LX2 board.
 * [Micron DDR4 ECC SODIMM 64GB KIT (2X32GB) 2Rx8 3200Mhz CL22 MTA18ASF4G72HZ-3G2B1](https://www.newegg.com/micron-64gb-260-pin-ddr4-so-dimm/p/1X5-003U-007Y6?Item=9SIAHZUD3H8475)
 * [KC3000 PCIe 4.0 NVMe M.2 SSD](https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive)
 * [SanDisk 16GB Industrial MLC MicroSD SDHC UHS-I Class 10 SDSDQAF3-016G](https://www.amazon.com/dp/B07CV344WJ?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [Noiseblocker BlackSilentPRO PC-P - case Fan 80mm](https://www.amazon.com/dp/B0083A0BIA?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [Motherboard Northbridge Heatsink 2 Heat Pipe Chipset Cooling Fan Desktop Cooler](https://www.ebay.com/itm/194872950965)
+* [Noctua NF-A8 PWM, Premium Quiet Fan, 4-Pin (80mm, Brown)](https://www.amazon.com/gp/product/B00NEMG62M/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1)
+* [Thermal Grizzly Kryonaut The High Performance Thermal Paste for Cooling All Processors, Graphics Cards and Heat Sinks in Computers and Consoles (11.1 Gram)](https://www.amazon.com/gp/product/B00ZJS8Q6S/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1)
 
 A few notes - 
 
@@ -14,3 +18,5 @@ A few notes -
 * I went with an industrial SDHC card since the firmware/BIOS of this board is loaded to the card. Just wanted to minimize future problems.
 * It took a long while to obtain the memory, and the DIMMs were identical in terms of part number but a memory check failed since it didn't think they were identical. The Discord channel helped me sort through how to remove that code and recompile, which I did and now it works just fine. Note that even though they are ECC DIMMs I have not been able to get the actual ECC device driver working under the Linux kernel yet. 
 * I ordered the SSD directly from Kingston, which in my experience makes the RMA process easier if it ever breaks.
+* The Noiseblocker fan is the only 15mm depth fan I could find. You need 15mm to fit the space between the case and the CPU fan, anything larger won't work or I would have purchased a Noctua fan.
+* The CPU cooler was the most difficult thing to source. Try googling for "PCCOOLER HB-802 Northbridge Cooler 2 Heatpipes Support 80mm CPU Fan Radiator Aluminum Heatsink Motherboard Cooler" or something similar. It comes in a plastic package with writing only in Japanese. But it did fit perfectly and I did not use any 3rd party buckles, the screws that came with it just barely fit the holes on the board. Note that this heatsink comes with rubber attachments that will hold the fan in place. The fan I attached to the heatsink is the 80mm Noctua model above.
