@@ -46,7 +46,7 @@ The following is the still somewhat manual process I'm using to compile the kern
 - make oldconfig
 - make menuconfig
 
-This is the point where the options above are enabled in the menu.
+This is the point where the options from the "Kernel Config Options" section above are enabled in the menu.
 
 - Exit/save after enabling the options from the top of this page.
 - Run through the following commands, which uncomment the architecture line, kills the version strings, adds a ".honeycomb" to the package and kernel names to avoid conflicts with the base RHEL packages, and adds a few additional config options that were not saved upon exit from the menuconfig.
