@@ -69,4 +69,11 @@ cd $HOME/rpmbuild/SPECS
 rpmbuild -bb --with baseonly --without debuginfo kernel.spec
 ```
 
-This should drop you a set of kernel packages in $HOME/rpmbuild/RPMS. Install the normal way and off you go.
+This should drop you a set of kernel packages in $HOME/rpmbuild/RPMS. Install the normal way and off you go. One note - don't use "rpm -u" to upgrade the packages or it will remove your currently running kernel. If the new kernel didn't build for some reason you won't have a fallback. Instead, I use "rpm -i" to install the packages in addition to the running kernel. After reboot you can remove the old packages if you wish to do so.
+
+```
+rpm -i kernel-5.14.0-70.26.1.honeycomb.el9.aarch64.rpm kernel-core-5.14.0-70.26.1.honeycomb.el9.aarch64.rpm kernel-headers-5.14.0-70.26.1.honeycomb.el9.aarch64.rpm kernel-modules-5.14.0-70.26.1.honeycomb.el9.aarch64.rpm
+grubby --default-kernel
+```
+
+Finally, I usually save a dmesg output and compare the old/new kernels to make sure nothing was missed. Before rebooting just hit 'dmesg > $HOME/kernel-old.txt' and you can compare against a dmesg from your newly running kernel after rebooting.
