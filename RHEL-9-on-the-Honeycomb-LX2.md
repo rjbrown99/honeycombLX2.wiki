@@ -1,3 +1,8 @@
+# Compiling the Red Hat Enterprise Linux 9 Kernel for the Honeycomb LX2 Board
+
+This page provides a walkthrough of how to modify a default RHEL9 kernel to operate on the Honeycomb LX2 motherboard.
+
+## Kernel Config Options
 
 The following kernel options were required to be enabled on a default RHEL 9 kernel for full hardware support. Tested with 5.14.0-70.26.1. Note that other options are necessary (CONFIG_PHYLINK and CONFIG_PHYLIB for two examples) but in the case of RHEL they were enabled by default.
 
@@ -23,3 +28,45 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
   - Enables CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM
 
 Not entirely sure yet about the EDAC option, that did not appear to enable EDAC support on the board.
+
+## General Kernel Compilation Process
+
+The following is the still somewhat manual process I'm using to compile the kernel. This can likely be automated and optimized, but I'm not familiar enough with the RPM packaging process to get there. If you have ideas on how to improve, please reach out.
+
+- Visit [RedHat Package Browser](https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.0/x86_64/product-software) 
+  - Search for kernel, download the latest SRPM
+- rpm -Uvh kernel-VERSION.el9_0.src.rpm
+- dnf install rpm-build
+- cd $HOME/rpmbuild/SPECS
+- dnf builddep kernel.spec
+- rpmbuild -bb --with baseonly --without debuginfo kernel.spec
+  - Wait until kernel build begins, then hit CTRL-C - usually after the warnings start to flash. The reason I do this is so I can obtain a correct .config file from the RHEL build, not sure how to derive it from the SRPM as the build process seems to perform some operations on it.
+- cd $HOME/rpmbuild/BUILD/kernel-VERSION.el9_0/linux-VERSION.el9.aarch64
+- cp .config .config_orig
+- make oldconfig
+- make menuconfig
+
+This is the point where the options above are enabled in the menu.
+
+- Exit/save after enabling the options from the top of this page.
+- Run through the following commands, which uncomment the architecture line, kills the version strings, adds a ".honeycomb" to the package and kernel names to avoid conflicts with the base RHEL packages, and adds a few additional config options that were not saved upon exit from the menuconfig.
+
+```
+sed '1 i # arm64' -i .config
+sed '/^CONFIG_CC_VERSION_TEXT/d' -i .config
+sed '/^CONFIG_GCC_VERSION/d' -i .config
+sed '/^CONFIG_AS_VERSION/d' -i .config
+sed '/^CONFIG_LD_VERSION/d' -i .config
+cp .config ~/rpmbuild/SOURCES/kernel-aarch64-rhel.config
+sed 's/# define buildid .local/%define buildid .honeycomb/g' -i ~/rpmbuild/SPECS/kernel.spec
+cat <<EOF > ~/rpmbuild/SOURCES/kernel-local
+# CONFIG_RELR is not set
+# CONFIG_INIT_STACK_ALL_PATTERN is not set
+# CONFIG_INIT_STACK_ALL_ZERO is not set
+EOF
+
+cd $HOME/rpmbuild/SPECS
+rpmbuild -bb --with baseonly --without debuginfo kernel.spec
+```
+
+This should drop you a set of kernel packages in $HOME/rpmbuild/RPMS. Install the normal way and off you go.
