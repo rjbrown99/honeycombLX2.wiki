@@ -34,13 +34,13 @@ Not entirely sure yet about the EDAC option, that did not appear to enable EDAC 
 The following is the still somewhat manual process I'm using to compile the kernel. This can likely be automated and optimized, but I'm not familiar enough with the RPM packaging process to get there. If you have ideas on how to improve, please reach out.
 
 - Visit [RedHat Package Browser](https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.0/x86_64/product-software) 
-  - Search for kernel, download the latest SRPM
+  - Click the 'packages' tab, search for kernel, download the latest SRPM
 - rpm -Uvh kernel-VERSION.el9_0.src.rpm
 - dnf install rpm-build
 - cd $HOME/rpmbuild/SPECS
 - dnf builddep kernel.spec
 - rpmbuild -bb --with baseonly --without debuginfo kernel.spec
-  - Wait until kernel build begins, then hit CTRL-C - usually after the warnings start to flash. The reason I do this is so I can obtain a correct .config file from the RHEL build, not sure how to derive it from the SRPM as the build process seems to perform some operations on it.
+  - Wait until kernel build begins, then hit CTRL-C - usually after 30-60 seconds when the warnings start to flash. The reason I do this is so I can obtain the .config file from the RHEL build, not sure how to derive it from the SRPM as the build process seems to perform some operations on it.
 - cd $HOME/rpmbuild/BUILD/kernel-VERSION.el9_0/linux-VERSION.el9.aarch64
 - cp .config .config_orig
 - make oldconfig
