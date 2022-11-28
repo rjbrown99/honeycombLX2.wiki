@@ -10,7 +10,7 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
 
 - Platform Selection -> ARMv8 based Freescale Layerscape SoC family -> enable
   - Enables ARCH_LAYERSCAPE
-- Device Drivers -> Bus Devices (b) -> QorIQ DPAA2 fsl-mc bus driver (q) -> enable
+- Device Drivers -> Bus Devices (b) -> QorIQ DPAA2 fsl-mc bus driver (q) -> enable (NOTE: Enabled by default on 5.14.0-162.6.1 and later)
   - Enables CONFIG_FSL_MC_BUS
 - Device Drivers -> Bus Devices (b) -> Management Complex (MC) userspace support -> enable (appears after the option above is enabled)
   - Enables CONFIG_FSL_MC_UAPI_SUPPORT
