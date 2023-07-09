@@ -34,6 +34,7 @@ Not entirely sure yet about the EDAC option, that did not appear to enable EDAC 
 The following is the still somewhat manual process I'm using to compile the kernel. This can likely be automated and optimized, but I'm not familiar enough with the RPM packaging process to get there. If you have ideas on how to improve, please reach out.
 
 - Visit [RedHat Package Browser](https://access.redhat.com/downloads/content/479/ver=/rhel---9/9.0/x86_64/product-software) 
+  - In the "Product Variant" dropdown, select "Red Hat Enterprise Linux for ARM64", version 9
   - Click the 'packages' tab, search for kernel, download the latest SRPM
 - rpm -Uvh kernel-VERSION.el9_0.src.rpm
 - dnf install rpm-build
