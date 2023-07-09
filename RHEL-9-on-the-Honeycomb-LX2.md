@@ -2,7 +2,7 @@
 
 This page provides a walkthrough of how to modify a default RHEL9 kernel to operate on the Honeycomb LX2 motherboard.
 
-This is currently not building successfully with kernel-5.14.0-284.18.1.el9_2.src.rpm, due to [this issue](https://patchwork.kernel.org/project/linux-wireless/patch/20220927132753.750069-1-kuba@kernel.org/). I have not created a standalone patch for it at this point.
+This is currently not building successfully with kernel-5.14.0-284.18.1.el9_2.src.rpm, due to [this issue](https://patchwork.kernel.org/project/linux-wireless/patch/20220927132753.750069-1-kuba@kernel.org/#25034020). I have not created a standalone patch for it at this point.
 
 ## Kernel Config Options
 
