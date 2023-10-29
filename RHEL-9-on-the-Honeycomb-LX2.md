@@ -72,7 +72,7 @@ cat <<EOF > ~/rpmbuild/SOURCES/kernel-local
 EOF
 
 cd $HOME/rpmbuild/SPECS
-rpmbuild -bb --with baseonly --without debuginfo kernel.spec
+rpmbuild -bb --define 'with_verbose 1' --with baseonly --without debuginfo kernel.spec
 ```
 
 This should drop you a set of kernel packages in $HOME/rpmbuild/RPMS. Install the normal way and off you go. One note - don't use "rpm -u" to upgrade the packages or it will remove your currently running kernel. If the new kernel didn't build for some reason you won't have a fallback. Instead, I use "rpm -i" to install the packages in addition to the running kernel. After reboot you can remove the old packages if you wish to do so.
