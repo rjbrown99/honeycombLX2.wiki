@@ -26,8 +26,6 @@ The following is the still somewhat manual process I'm using to compile the kern
 - make oldconfig
 - make menuconfig
 
-### Kernel Config Options
-
 The following kernel options were required to be enabled on a default RHEL 9 kernel for full hardware support. Tested with 5.14.0-70.26.1. Note that other options are necessary (CONFIG_PHYLINK and CONFIG_PHYLIB for two examples) but in the case of RHEL they were enabled by default.
 
 Here is both the 'make menuconfig' path to the options as well as what actually is turned on in the config file. The letter in parenthesis below (e) is the hotkey to use in the visual menu to jump right to that config item. IE in the Device Drivers menu, hit "B" to jump right to "Bus Devices". The order of enabling options below is important, some later options only become available after the earlier config items in this list are enabled.
@@ -52,7 +50,6 @@ Here is both the 'make menuconfig' path to the options as well as what actually 
   - Enables CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM
 
 Not entirely sure yet about the EDAC option, that did not appear to enable EDAC support on the board.
-
 
 - Exit/save after enabling the options from the top of this page.
 - Run through the following commands, which uncomment the architecture line, kills the version strings, adds a ".honeycomb" to the package and kernel names to avoid conflicts with the base RHEL packages, and adds a few additional config options that were not saved upon exit from the menuconfig.
